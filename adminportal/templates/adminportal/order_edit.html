@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Order {{ order.portal_order_number }} - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Order details</div>
+                <div class="section-subtitle">
+                    Adjust delivery and status fields. Line item editing will be added separately.
+                </div>
+            </div>
+
+            <form method="post" style="font-size:13px;">
+                {% csrf_token %}
+                <div style="display:flex;flex-wrap:wrap;gap:16px;">
+                    <div style="min-width:220px;">
+                        <label>Required delivery date</label>
+                        {{ form.required_delivery_date }}
+                    </div>
+                    <div style="min-width:220px;">
+                        <label>Delivery site</label>
+                        {{ form.delivery_site }}
+                    </div>
+                    <div style="min-width:260px;">
+                        <label>Delivery address</label>
+                        {{ form.delivery_address }}
+                    </div>
+                    <div style="min-width:180px;">
+                        <label>Status</label>
+                        {{ form.status }}
+                    </div>
+                    <div style="min-width:180px;">
+                        <label>Payment status</label>
+                        {{ form.payment_status }}
+                    </div>
+                </div>
+
+                <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px;">
+                    <div>
+                        <label>Special instructions</label>
+                        {{ form.special_instructions }}
+                    </div>
+                    <div>
+                        <label>Internal notes</label>
+                        {{ form.internal_notes }}
+                    </div>
+                    <div>
+                        <label>Dispatch notes</label>
+                        {{ form.dispatch_notes }}
+                    </div>
+                </div>
+
+                <div style="margin-top:16px;">
+                    <button type="submit" class="login-button" style="width:auto;padding-inline:18px;">Save changes</button>
+                    <a href="{% url 'admin_order_detail' order.id %}" style="margin-left:12px;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

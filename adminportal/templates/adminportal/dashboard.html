@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="cards-row">
+            <div class="card">
+                <div class="card-label">Today’s Orders</div>
+                <div class="card-value">—</div>
+                <div class="card-hint">Total D2C + Industrial orders created today.</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Pending Deliveries</div>
+                <div class="card-value">—</div>
+                <div class="card-hint">Orders scheduled but not yet delivered.</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Outstanding Balance</div>
+                <div class="card-value">—</div>
+                <div class="card-hint">Sum of unpaid invoices across all accounts.</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Next steps</div>
+                <div class="section-subtitle">
+                    This area will show quick links to Orders, Approvals, and Alerts.
+                </div>
+            </div>
+            <p style="font-size:13px;color:var(--text-muted);margin:0;">
+                We will replace this placeholder with real widgets once we wire in order, customer,
+                invoice, and integration data according to the SRS.
+            </p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

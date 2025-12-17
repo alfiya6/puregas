@@ -1,0 +1,200 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer {{ account.display_name }} - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="cards-row">
+            <div class="card">
+                <div class="card-label">Type</div>
+                <div class="card-value">{{ account.get_account_type_display }}</div>
+                <div class="card-hint">{{ account.brand_theme }}</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Annual charges</div>
+                <div class="card-value">
+                    {% if account.annual_charges_enabled %}
+                        Yes{% if account.annual_charge_amount %} ({{ account.annual_charge_amount }}){% endif %}
+                    {% else %}
+                        No
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-label">Status</div>
+                <div class="card-value">
+                    {% if account.is_on_hold %}
+                        Hold
+                    {% elif account.is_active %}
+                        Active
+                    {% else %}
+                        Inactive
+                    {% endif %}
+                </div>
+                <div class="card-hint">
+                    {% if account.is_on_hold and account.on_hold_reason %}
+                        {{ account.on_hold_reason }}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Contact details</div>
+            </div>
+            <p style="font-size:13px;color:var(--text-main);margin:0;">
+                <strong>Customer name:</strong> {{ account.customer_name }}<br>
+                {% if account.company_name %}
+                    <strong>Company:</strong> {{ account.company_name }}<br>
+                {% endif %}
+                <strong>Email:</strong> {{ account.email }}<br>
+                <strong>Mobile:</strong> {{ account.mobile }}
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Addresses</div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                    <thead>
+                    <tr style="background:#f9fafb;text-align:left;">
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Label</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Address</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Type</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for addr in addresses %}
+                        <tr>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">
+                                {{ addr.address_label|default:"—" }}
+                            </td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">
+                                {{ addr.address_line1 }}
+                                {% if addr.city %}, {{ addr.city }}{% endif %}
+                                {% if addr.postcode %}, {{ addr.postcode }}{% endif %}
+                            </td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">
+                                {{ addr.site_type }}
+                            </td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">
+                                {{ addr.status }}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" style="padding:12px;text-align:center;color:#6b7280;">
+                                No addresses recorded.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Recent orders &amp; invoices</div>
+            </div>
+            <div style="display:flex;gap:20px;flex-wrap:wrap;">
+                <div style="flex:1;min-width:260px;">
+                    <strong style="font-size:13px;">Recent orders</strong>
+                    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;">
+                        <thead>
+                        <tr style="background:#f9fafb;text-align:left;">
+                            <th style="padding:6px;border-bottom:1px solid #e5e7eb;">Order ID</th>
+                            <th style="padding:6px;border-bottom:1px solid #e5e7eb;">Date</th>
+                            <th style="padding:6px;border-bottom:1px solid #e5e7eb;">Status</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for order in recent_orders %}
+                            <tr>
+                                <td style="padding:6px;border-bottom:1px solid #e5e7eb;">
+                                    <a href="{% url 'admin_order_detail' order.id %}">{{ order.portal_order_number }}</a>
+                                </td>
+                                <td style="padding:6px;border-bottom:1px solid #e5e7eb;">{{ order.order_date }}</td>
+                                <td style="padding:6px;border-bottom:1px solid #e5e7eb;">{{ order.status }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="3" style="padding:8px;text-align:center;color:#6b7280;">No recent orders.</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div style="flex:1;min-width:260px;">
+                    <strong style="font-size:13px;">Recent invoices</strong>
+                    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;">
+                        <thead>
+                        <tr style="background:#f9fafb;text-align:left;">
+                            <th style="padding:6px;border-bottom:1px solid #e5e7eb;">Invoice #</th>
+                            <th style="padding:6px;border-bottom:1px solid #e5e7eb;">Date</th>
+                            <th style="padding:6px;border-bottom:1px solid #e5e7eb;">Status</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for inv in recent_invoices %}
+                            <tr>
+                                <td style="padding:6px;border-bottom:1px solid #e5e7eb;">{{ inv.invoice_number }}</td>
+                                <td style="padding:6px;border-bottom:1px solid #e5e7eb;">{{ inv.invoice_date }}</td>
+                                <td style="padding:6px;border-bottom:1px solid #e5e7eb;">{{ inv.status }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="3" style="padding:8px;text-align:center;color:#6b7280;">No recent invoices.</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Status actions</div>
+            </div>
+            <div style="font-size:13px;">
+                <form method="post" action="{% url 'admin_customer_status_action' account.id 'activate' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button class="login-button" style="width:auto;padding-inline:16px;">Activate</button>
+                </form>
+                <form method="post" action="{% url 'admin_customer_status_action' account.id 'deactivate' %}" style="display:inline;margin-left:8px;">
+                    {% csrf_token %}
+                    <button class="login-button" style="width:auto;padding-inline:16px;background:#6b7280;">Deactivate</button>
+                </form>
+                <form method="post" action="{% url 'admin_customer_status_action' account.id 'hold' %}" style="display:inline;margin-left:8px;">
+                    {% csrf_token %}
+                    <button class="login-button" style="width:auto;padding-inline:16px;background:#b91c1c;">Put on hold</button>
+                </form>
+                <form method="post" action="{% url 'admin_customer_status_action' account.id 'unhold' %}" style="display:inline;margin-left:8px;">
+                    {% csrf_token %}
+                    <button class="login-button" style="width:auto;padding-inline:16px;background:#15803d;">Remove hold</button>
+                </form>
+                <a href="{% url 'admin_account_pricing' account.id %}" style="margin-left:16px;">Manage account pricing</a>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

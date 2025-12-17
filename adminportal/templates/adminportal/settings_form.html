@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Portal Settings - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Portal settings</div>
+                <div class="section-subtitle">
+                    Branding, timezone, language, and default email/SMS metadata.
+                </div>
+            </div>
+            <form method="post" style="font-size:13px;">
+                {% csrf_token %}
+                <div style="display:flex;flex-wrap:wrap;gap:16px;">
+                    <div style="min-width:260px;">
+                        <label for="{{ form.branding_name.id_for_label }}">Branding name</label>
+                        {{ form.branding_name }}
+                    </div>
+                    <div style="min-width:220px;">
+                        <label for="{{ form.default_timezone.id_for_label }}">Default timezone</label>
+                        {{ form.default_timezone }}
+                    </div>
+                    <div style="min-width:160px;">
+                        <label for="{{ form.default_language.id_for_label }}">Default language</label>
+                        {{ form.default_language }}
+                    </div>
+                    <div style="min-width:260px;">
+                        <label for="{{ form.support_email.id_for_label }}">Support email</label>
+                        {{ form.support_email }}
+                    </div>
+                    <div style="min-width:200px;">
+                        <label for="{{ form.sms_sender_id.id_for_label }}">SMS sender ID</label>
+                        {{ form.sms_sender_id }}
+                    </div>
+                </div>
+                <div style="margin-top:16px;">
+                    <button type="submit" class="login-button" style="width:auto;padding-inline:18px;">Save settings</button>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

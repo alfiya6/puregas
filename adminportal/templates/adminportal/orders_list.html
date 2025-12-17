@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Orders - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    {% include "adminportal/_datatable_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item active" aria-current="page">Orders</li>
+            </ol>
+        </nav>
+
+        <!-- Filters -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Search &amp; Filters</div>
+            </div>
+            <form method="get" class="row g-2 align-items-end" style="font-size:13px;">
+                <div class="col-lg-3 col-md-4">
+                    <label for="id_search" class="form-label">Search</label>
+                    <input id="id_search"
+                           type="text"
+                           name="search"
+                           class="form-control"
+                           value="{{ search }}"
+                           placeholder="Order ID, customer, address">
+                </div>
+                <div class="col-lg-2 col-md-3">
+                    <label for="id_status" class="form-label">Status</label>
+                    <select id="id_status" name="status" class="form-select">
+                        <option value="">All</option>
+                        <option value="DRAFT" {% if status == 'DRAFT' %}selected{% endif %}>Draft</option>
+                        <option value="SUBMITTED" {% if status == 'SUBMITTED' %}selected{% endif %}>Submitted</option>
+                        <option value="IN_PROGRESS" {% if status == 'IN_PROGRESS' %}selected{% endif %}>In Progress</option>
+                        <option value="DELIVERED" {% if status == 'DELIVERED' %}selected{% endif %}>Delivered</option>
+                        <option value="CANCELLED" {% if status == 'CANCELLED' %}selected{% endif %}>Cancelled</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-3">
+                    <label for="id_payment_status" class="form-label">Payment</label>
+                    <select id="id_payment_status" name="payment_status" class="form-select">
+                        <option value="">All</option>
+                        <option value="PAID" {% if payment_status == 'PAID' %}selected{% endif %}>Paid</option>
+                        <option value="UNPAID" {% if payment_status == 'UNPAID' %}selected{% endif %}>Unpaid</option>
+                        <option value="PARTIAL" {% if payment_status == 'PARTIAL' %}selected{% endif %}>Partial</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-3">
+                    <label for="id_date_from" class="form-label">Order date from</label>
+                    <input id="id_date_from"
+                           type="date"
+                           name="date_from"
+                           class="form-control"
+                           value="{{ date_from }}">
+                </div>
+                <div class="col-lg-2 col-md-3">
+                    <label for="id_date_to" class="form-label">Order date to</label>
+                    <input id="id_date_to"
+                           type="date"
+                           name="date_to"
+                           class="form-control"
+                           value="{{ date_to }}">
+                </div>
+                <div class="col-lg-1 col-md-3">
+                    <button type="submit" class="btn btn-primary w-100">
+                        Apply
+                    </button>
+                </div>
+                <div class="col-md-2 mt-1 mt-md-0">
+                    <a href="{% url 'admin_orders_list' %}" class="btn btn-outline-danger w-100">
+                        Clear
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Orders table -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Orders</div>
+                <div class="section-subtitle">
+                    Basic listing; we will extend with full SRS behaviour (edit, cancel, schedule, invoice link).
+                </div>
+                <div>
+                    <a href="{% url 'admin_order_create' %}" class="btn btn-primary btn-sm">
+                        + Create order
+                    </a>
+                </div>
+            </div>
+
+            {% if rows %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm js-datatable" style="font-size:13px;">
+                        <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Address</th>
+                            <th>Order Date</th>
+                            <th>Total Qty</th>
+                            <th>Total Value</th>
+                            <th>Status</th>
+                            <th>Payment</th>
+                            <th style="width:140px;">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for order in rows %}
+                            <tr>
+                                <td>
+                                    <a href="{% url 'admin_order_detail' order.id %}">
+                                        {{ order.portal_order_number }}
+                                    </a>
+                                </td>
+                                <td>{{ order.customer_name_snapshot }}</td>
+                                <td>
+                                    {% if order.delivery_address %}
+                                        {{ order.delivery_address.address_line1 }}{% if order.delivery_address.city %}, {{ order.delivery_address.city }}{% endif %}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                                <td>{{ order.order_date }}</td>
+                                <td>—</td>
+                                <td>{{ order.total_amount|default:"—" }}</td>
+                                <td>{{ order.status }}</td>
+                                <td>{{ order.payment_status }}</td>
+                                <td>
+                                    <a href="{% url 'admin_order_detail' order.id %}" style="margin-right:8px;">View</a>
+                                    {% if order.status != 'DELIVERED' and order.status != 'CANCELLED' %}
+                                        <a href="{% url 'admin_order_edit' order.id %}" style="margin-right:8px;">Edit</a>
+                                        <a href="{% url 'admin_order_cancel' order.id %}"
+                                           onclick="return confirm('Are you sure you want to cancel this order?');"
+                                           style="color:#b91c1c;">
+                                            Cancel
+                                        </a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div style="padding:12px;text-align:center;color:#6b7280;">
+                    No orders found for the current filters.
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+{% include "adminportal/_bootstrap_scripts.html" %}
+{% include "adminportal/_datatable_scripts.html" %}
+</body>
+</html>
+
+

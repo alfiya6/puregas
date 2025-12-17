@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Approvals - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_datatable_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Pending address approvals</div>
+                <div class="section-subtitle">
+                    New customer addresses created in the portal and waiting for admin review.
+                </div>
+            </div>
+
+            {% if rows %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm js-datatable" style="font-size:13px;">
+                        <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Address</th>
+                            <th>Type</th>
+                            <th>Created at</th>
+                            <th>Created by</th>
+                            <th style="width:110px;">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for addr in rows %}
+                            <tr>
+                                <td>
+                                    {{ addr.account.display_name }}
+                                </td>
+                                <td>
+                                    {{ addr.address_line1 }}
+                                    {% if addr.city %}, {{ addr.city }}{% endif %}
+                                    {% if addr.postcode %}, {{ addr.postcode }}{% endif %}
+                                </td>
+                                <td>
+                                    {{ addr.site_type }}
+                                </td>
+                                <td>
+                                    {{ addr.created_at }}
+                                </td>
+                                <td>
+                                    {% if addr.created_by_user %}
+                                        {{ addr.created_by_user.email }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{% url 'admin_address_approval' addr.id %}">Review</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div style="padding:12px;text-align:center;color:#6b7280;">
+                    No pending address approvals.
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+{% include "adminportal/_bootstrap_scripts.html" %}
+{% include "adminportal/_datatable_scripts.html" %}
+</body>
+</html>
+
+

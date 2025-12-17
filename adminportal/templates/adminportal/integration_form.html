@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if config %}Edit{% else %}Create{% endif %} Integration - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">{% if config %}Edit{% else %}Create{% endif %} integration configuration</div>
+            </div>
+            <form method="post" style="font-size:13px;">
+                {% csrf_token %}
+                <div style="display:flex;flex-wrap:wrap;gap:16px;">
+                    <div style="min-width:240px;">
+                        <label for="{{ form.name.id_for_label }}">Name</label>
+                        {{ form.name }}
+                    </div>
+                    <div style="min-width:200px;">
+                        <label for="{{ form.system_type.id_for_label }}">System type</label>
+                        {{ form.system_type }}
+                    </div>
+                    <div style="min-width:180px;">
+                        <label for="{{ form.environment.id_for_label }}">Environment</label>
+                        {{ form.environment }}
+                    </div>
+                    <div style="min-width:140px;">
+                        <label for="{{ form.is_enabled.id_for_label }}">Enabled</label>
+                        {{ form.is_enabled }}
+                    </div>
+                    <div style="flex:1;min-width:260px;">
+                        <label for="{{ form.base_url.id_for_label }}">Base URL</label>
+                        {{ form.base_url }}
+                    </div>
+                    <div style="flex:1;min-width:260px;">
+                        <label for="{{ form.extra_config.id_for_label }}">Extra config (JSON)</label>
+                        {{ form.extra_config }}
+                    </div>
+                </div>
+                <div style="margin-top:16px;">
+                    <button type="submit" class="login-button" style="width:auto;padding-inline:18px;">Save</button>
+                    <a href="{% url 'admin_integrations_list' %}" style="margin-left:12px;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delivery Schedule - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Order details</div>
+                <div class="section-subtitle">
+                    {{ order.account.display_name }} &mdash; {{ order.portal_order_number }}
+                </div>
+            </div>
+            <p style="font-size:13px;margin:0;">
+                <strong>Required date:</strong> {{ order.required_delivery_date|default:"—" }}<br>
+                <strong>Status:</strong> {{ order.status }}<br>
+                <strong>Address:</strong>
+                {% if order.delivery_address %}
+                    {{ order.delivery_address.address_line1 }}
+                    {% if order.delivery_address.city %}, {{ order.delivery_address.city }}{% endif %}
+                {% else %}
+                    —
+                {% endif %}
+                <br>
+                <a href="{% url 'admin_order_detail' order.id %}" style="font-size:13px;">View full order</a>
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Schedule &amp; driver notes</div>
+            </div>
+            <form method="post" style="font-size:13px;">
+                {% csrf_token %}
+                <div style="display:flex;flex-wrap:wrap;gap:16px;">
+                    <div style="min-width:200px;">
+                        <label for="{{ form.required_delivery_date.id_for_label }}">Required delivery date</label>
+                        {{ form.required_delivery_date }}
+                    </div>
+                    <div style="flex:1;min-width:260px;">
+                        <label for="{{ form.dispatch_notes.id_for_label }}">Driver / dispatch notes</label>
+                        {{ form.dispatch_notes }}
+                    </div>
+                </div>
+                <div style="margin-top:16px;">
+                    <button type="submit" class="login-button" style="width:auto;padding-inline:18px;">Save</button>
+                    <a href="{% url 'admin_delivery_schedules' %}" style="margin-left:12px;">Back to list</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">POD attachments</div>
+                <div class="section-subtitle">
+                    Proof of delivery files linked to this order.
+                </div>
+            </div>
+            <div style="font-size:13px;">
+                <p style="margin-top:0;">
+                    Upload and manage attachments from the
+                    <a href="{% url 'admin_order_detail' order.id %}">Order detail</a> page.
+                </p>
+                <div style="overflow-x:auto;">
+                    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                        <thead>
+                        <tr style="background:#f9fafb;text-align:left;">
+                            <th style="padding:8px;border-bottom:1px solid #e5e7eb;">File name</th>
+                            <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Uploaded at</th>
+                            <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Synced to Zoho</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for att in pod_attachments %}
+                            <tr>
+                                <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ att.file_name }}</td>
+                                <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ att.uploaded_at }}</td>
+                                <td style="padding:8px;border-bottom:1px solid #e5e7eb;">
+                                    {% if att.synced_to_zoho %}Yes{% else %}No{% endif %}
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="3" style="padding:12px;text-align:center;color:#6b7280;">
+                                    No POD attachments yet.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

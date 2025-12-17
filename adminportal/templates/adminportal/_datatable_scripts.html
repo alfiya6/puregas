@@ -1,0 +1,24 @@
+{% comment %}
+Shared DataTables JS + initialisation (Bootstrap 5 theme).
+Assumes jQuery and Bootstrap JS are already loaded via _bootstrap_scripts.html.
+Only activates on tables with class "js-datatable".
+{% endcomment %}
+
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const tables = document.querySelectorAll(".js-datatable");
+        tables.forEach(function (table) {
+            $(table).DataTable({
+                paging: true,
+                searching: false,
+                info: true,
+                lengthChange: false,
+                ordering: true
+            });
+        });
+    });
+</script>
+
+

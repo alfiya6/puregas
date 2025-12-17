@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delivery Schedules - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    {% include "adminportal/_datatable_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Filters</div>
+                <div class="section-subtitle">
+                    By default shows orders with a required delivery date and status Submitted/In progress.
+                </div>
+            </div>
+            <form method="get" class="row g-2 align-items-end" style="font-size:13px;">
+                <div class="col-lg-3 col-md-4">
+                    <label for="id_date_from" class="form-label">Required date from</label>
+                    <input id="id_date_from"
+                           type="date"
+                           name="date_from"
+                           class="form-control"
+                           value="{{ date_from }}">
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <label for="id_date_to" class="form-label">Required date to</label>
+                    <input id="id_date_to"
+                           type="date"
+                           name="date_to"
+                           class="form-control"
+                           value="{{ date_to }}">
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="form-check mt-4">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               id="id_show_all"
+                               name="show_all"
+                               value="1"
+                               {% if show_all %}checked{% endif %}>
+                        <label class="form-check-label" for="id_show_all">
+                            Include orders without required date
+                        </label>
+                    </div>
+                </div>
+                <div class="col-lg-1 col-md-3">
+                    <button type="submit" class="btn btn-primary w-100">
+                        Apply
+                    </button>
+                </div>
+                <div class="col-md-2 mt-1 mt-md-0">
+                    <a href="{% url 'admin_delivery_schedules' %}" class="btn btn-outline-danger w-100">
+                        Clear
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Delivery schedules</div>
+                <div class="section-subtitle">
+                    Orders pending delivery, sorted by required date.
+                </div>
+            </div>
+
+            {% if rows %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm js-datatable" style="font-size:13px;">
+                        <thead>
+                        <tr>
+                            <th>Required date</th>
+                            <th>Order</th>
+                            <th>Customer</th>
+                            <th>Address</th>
+                            <th>Status</th>
+                            <th>Driver notes</th>
+                            <th style="width:110px;">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for order in rows %}
+                            <tr>
+                                <td>
+                                    {{ order.required_delivery_date|default:"—" }}
+                                </td>
+                                <td>
+                                    <a href="{% url 'admin_delivery_schedule_detail' order.id %}">
+                                        {{ order.portal_order_number }}
+                                    </a>
+                                </td>
+                                <td>
+                                    {{ order.account.display_name }}
+                                </td>
+                                <td>
+                                    {% if order.delivery_address %}
+                                        {{ order.delivery_address.address_line1 }}
+                                        {% if order.delivery_address.city %}, {{ order.delivery_address.city }}{% endif %}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {{ order.status }}
+                                </td>
+                                <td>
+                                    {{ order.dispatch_notes|default:"—" }}
+                                </td>
+                                <td>
+                                    <a href="{% url 'admin_delivery_schedule_detail' order.id %}">Schedule</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div style="padding:12px;text-align:center;color:#6b7280;">
+                    No orders needing scheduling for the current filters.
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+{% include "adminportal/_bootstrap_scripts.html" %}
+{% include "adminportal/_datatable_scripts.html" %}
+</body>
+</html>
+
+

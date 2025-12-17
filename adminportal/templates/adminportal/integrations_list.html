@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Integrations - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    {% include "adminportal/_datatable_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Integration configurations</div>
+                <div class="section-subtitle">
+                    Configure connections to Zoho, SAP B1, TrackAbout, etc. (non-secret fields only).
+                </div>
+                <div>
+                    <a href="{% url 'admin_integration_create' %}" class="btn btn-primary btn-sm">
+                        + Add integration
+                    </a>
+                </div>
+            </div>
+
+            {% if rows %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm js-datatable" style="font-size:13px;">
+                        <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>System</th>
+                            <th>Environment</th>
+                            <th>Enabled</th>
+                            <th>Base URL</th>
+                            <th style="width:110px;">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for cfg in rows %}
+                            <tr>
+                                <td>{{ cfg.name }}</td>
+                                <td>{{ cfg.get_system_type_display }}</td>
+                                <td>{{ cfg.get_environment_display }}</td>
+                                <td>
+                                    {% if cfg.is_enabled %}Yes{% else %}No{% endif %}
+                                </td>
+                                <td>{{ cfg.base_url|default:"—" }}</td>
+                                <td>
+                                    <a href="{% url 'admin_integration_edit' cfg.id %}">Edit</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div style="padding:12px;text-align:center;color:#6b7280;">
+                    No integration configurations defined.
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+{% include "adminportal/_bootstrap_scripts.html" %}
+{% include "adminportal/_datatable_scripts.html" %}
+</body>
+</html>
+
+

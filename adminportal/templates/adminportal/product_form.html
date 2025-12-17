@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if product %}Edit{% else %}Create{% endif %} Product - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Product details</div>
+            </div>
+            <form method="post" style="font-size:13px;">
+                {% csrf_token %}
+                <div style="display:flex;flex-wrap:wrap;gap:16px;">
+                    <div style="min-width:200px;">
+                        <label for="{{ form.sku.id_for_label }}">SKU</label>
+                        {{ form.sku }}
+                    </div>
+                    <div style="min-width:260px;">
+                        <label for="{{ form.name.id_for_label }}">Name</label>
+                        {{ form.name }}
+                    </div>
+                    <div style="flex:1;min-width:260px;">
+                        <label for="{{ form.description.id_for_label }}">Description</label>
+                        {{ form.description }}
+                    </div>
+                    <div style="min-width:160px;">
+                        <label for="{{ form.unit_of_measure.id_for_label }}">Unit of measure</label>
+                        {{ form.unit_of_measure }}
+                    </div>
+                    <div style="min-width:180px;">
+                        <label for="{{ form.product_type.id_for_label }}">Product type</label>
+                        {{ form.product_type }}
+                    </div>
+                    <div style="min-width:180px;">
+                        <label for="{{ form.brand_scope.id_for_label }}">Brand scope</label>
+                        {{ form.brand_scope }}
+                    </div>
+                    <div style="min-width:140px;">
+                        <label for="{{ form.is_active.id_for_label }}">Active</label>
+                        {{ form.is_active }}
+                    </div>
+                </div>
+
+                <div style="margin-top:16px;">
+                    <button type="submit" class="login-button" style="width:auto;padding-inline:18px;">
+                        Save
+                    </button>
+                    <a href="{% url 'admin_products_list' %}" style="margin-left:12px;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

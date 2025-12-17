@@ -1,0 +1,136 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order {{ order.portal_order_number }} - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">{{ order.customer_name_snapshot }}</div>
+                    <div class="section-subtitle">
+                        {{ order.account.display_name }} &bull;
+                        Order date: {{ order.order_date }}
+                    </div>
+                </div>
+                <div style="font-size:13px;">
+                    Status: <strong>{{ order.status }}</strong> &nbsp;|&nbsp;
+                    Payment: <strong>{{ order.payment_status }}</strong>
+                </div>
+            </div>
+            <p style="font-size:13px;color:var(--text-muted);margin:0;">
+                {% if order.delivery_address %}
+                    Delivery address:
+                    {{ order.delivery_address.address_line1 }}
+                    {% if order.delivery_address.city %}, {{ order.delivery_address.city }}{% endif %}
+                    {% if order.delivery_address.postcode %}, {{ order.delivery_address.postcode }}{% endif %}
+                {% else %}
+                    No delivery address recorded.
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="cards-row">
+            <div class="card">
+                <div class="card-label">Required delivery date</div>
+                <div class="card-value">{{ order.required_delivery_date|default:"—" }}</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Total amount</div>
+                <div class="card-value">{{ order.total_amount|default:"—" }}</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Created by</div>
+                <div class="card-value">
+                    {% if order.created_by_user %}
+                        {{ order.created_by_user.email }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Line items</div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                    <thead>
+                    <tr style="background:#f9fafb;text-align:left;">
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">SKU</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Description</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Qty</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Unit price</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Line total</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for item in items %}
+                        <tr>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ item.sku }}</td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ item.description }}</td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ item.quantity }}</td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ item.unit_price }}</td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ item.line_total }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" style="padding:12px;text-align:center;color:#6b7280;">No line items.</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Notes</div>
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);">
+                <strong>Special instructions</strong><br>
+                {{ order.special_instructions|default:"—" }}<br><br>
+                <strong>Internal notes</strong><br>
+                {{ order.internal_notes|default:"—" }}<br><br>
+                <strong>Dispatch notes</strong><br>
+                {{ order.dispatch_notes|default:"—" }}
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Actions</div>
+            </div>
+            <div style="font-size:13px;">
+                <a href="{% url 'admin_orders_list' %}">Back to list</a>
+                {% if can_edit %}
+                    &nbsp;|&nbsp;
+                    <a href="{% url 'admin_order_edit' order.id %}">Edit</a>
+                    &nbsp;|&nbsp;
+                    <a href="{% url 'admin_order_cancel' order.id %}"
+                       onclick="return confirm('Are you sure you want to cancel this order?');"
+                       style="color:#b91c1c;">
+                        Cancel
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

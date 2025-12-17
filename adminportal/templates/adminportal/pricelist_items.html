@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Price List Items - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Add item</div>
+                <div class="section-subtitle">
+                    Set base price (and optional quantity range) for a product in this price list.
+                </div>
+            </div>
+            <form method="post" style="font-size:13px;">
+                {% csrf_token %}
+                {{ form.price_list.as_hidden }}
+                <div style="display:flex;flex-wrap:wrap;gap:16px;">
+                    <div style="min-width:260px;">
+                        <label for="{{ form.product.id_for_label }}">Product</label>
+                        {{ form.product }}
+                    </div>
+                    <div style="min-width:160px;">
+                        <label for="{{ form.unit_price.id_for_label }}">Unit price</label>
+                        {{ form.unit_price }}
+                    </div>
+                    <div style="min-width:140px;">
+                        <label for="{{ form.min_qty.id_for_label }}">Min qty</label>
+                        {{ form.min_qty }}
+                    </div>
+                    <div style="min-width:140px;">
+                        <label for="{{ form.max_qty.id_for_label }}">Max qty</label>
+                        {{ form.max_qty }}
+                    </div>
+                </div>
+                <div style="margin-top:16px;">
+                    <button type="submit" class="login-button" style="width:auto;padding-inline:18px;">Add</button>
+                    <a href="{% url 'admin_pricelists_list' %}" style="margin-left:12px;">Back to lists</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Existing items</div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                    <thead>
+                    <tr style="background:#f9fafb;text-align:left;">
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Product</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Unit price</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Min qty</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Max qty</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for item in items %}
+                        <tr>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ item.product.name }}</td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ item.unit_price }}</td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ item.min_qty|default:"—" }}</td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ item.max_qty|default:"—" }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" style="padding:12px;text-align:center;color:#6b7280;">
+                                No items defined for this price list.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

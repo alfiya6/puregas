@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User {{ user_obj.email }} - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">User details</div>
+            </div>
+            <p style="font-size:13px;margin:0;">
+                <strong>Email:</strong> {{ user_obj.email }}<br>
+                <strong>Name:</strong> {{ user_obj.first_name }} {{ user_obj.last_name }}<br>
+                <strong>Admin:</strong> {% if user_obj.is_admin %}Yes{% else %}No{% endif %}<br>
+                <strong>Brand scope:</strong> {{ user_obj.admin_brand_scope|default:"—" }}<br>
+                <strong>Admin role:</strong> {{ user_obj.admin_role|default:"—" }}<br>
+                <strong>Active:</strong> {% if user_obj.is_active %}Yes{% else %}No{% endif %}<br>
+                <strong>Created at:</strong> {{ user_obj.created_at }}<br>
+                <strong>Last login:</strong> {{ user_obj.last_login|default:"—" }}<br>
+            </p>
+            <p style="margin-top:12px;font-size:13px;">
+                <a href="{% url 'admin_user_edit' user_obj.id %}">Edit user</a>
+            </p>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if user_obj %}Edit{% else %}Create{% endif %} User - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">{% if user_obj %}Edit{% else %}Create{% endif %} user</div>
+            </div>
+            <form method="post" style="font-size:13px;">
+                {% csrf_token %}
+                <div style="display:flex;flex-wrap:wrap;gap:16px;">
+                    {% if not user_obj %}
+                        <div style="min-width:240px;">
+                            <label for="{{ form.email.id_for_label }}">Email</label>
+                            {{ form.email }}
+                        </div>
+                    {% else %}
+                        <div style="min-width:240px;">
+                            <label>Email</label>
+                            <div>{{ user_obj.email }}</div>
+                        </div>
+                    {% endif %}
+                    <div style="min-width:200px;">
+                        <label for="{{ form.first_name.id_for_label }}">First name</label>
+                        {{ form.first_name }}
+                    </div>
+                    <div style="min-width:200px;">
+                        <label for="{{ form.last_name.id_for_label }}">Last name</label>
+                        {{ form.last_name }}
+                    </div>
+                    <div style="min-width:140px;">
+                        <label for="{{ form.is_admin.id_for_label }}">Is admin</label>
+                        {{ form.is_admin }}
+                    </div>
+                    <div style="min-width:200px;">
+                        <label for="{{ form.admin_brand_scope.id_for_label }}">Brand scope</label>
+                        {{ form.admin_brand_scope }}
+                    </div>
+                    <div style="min-width:200px;">
+                        <label for="{{ form.admin_role.id_for_label }}">Admin role</label>
+                        {{ form.admin_role }}
+                    </div>
+                    <div style="min-width:140px;">
+                        <label for="{{ form.is_active.id_for_label }}">Active</label>
+                        {{ form.is_active }}
+                    </div>
+                    {% if form.password1 %}
+                        <div style="min-width:200px;">
+                            <label for="{{ form.password1.id_for_label }}">Password</label>
+                            {{ form.password1 }}
+                        </div>
+                        <div style="min-width:200px;">
+                            <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+                            {{ form.password2 }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div style="margin-top:16px;">
+                    <button type="submit" class="login-button" style="width:auto;padding-inline:18px;">Save</button>
+                    <a href="{% url 'admin_users_list' %}" style="margin-left:12px;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

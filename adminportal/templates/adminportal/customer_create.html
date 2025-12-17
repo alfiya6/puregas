@@ -1,0 +1,188 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Customer - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Customer details</div>
+                    <div class="section-subtitle">
+                        Create a new D2C or Industrial customer when the request comes via phone or offline.
+                    </div>
+                </div>
+            </div>
+
+            <form method="post" class="js-validate-form" style="font-size:13px;" novalidate>
+                {% csrf_token %}
+                <div style="display:flex;flex-direction:column;gap:20px;">
+
+                    <div class="section-subtitle" style="margin-bottom:4px;">Basic profile</div>
+                    <div class="form-grid-3">
+                        <div class="form-field-group">
+                            <label for="{{ form.account_type.id_for_label }}">Customer type</label>
+                            {{ form.account_type }}
+                            {% if form.account_type.errors %}
+                                <div class="error">{{ form.account_type.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-field-group">
+                            <label for="{{ form.brand_theme.id_for_label }}">Brand theme</label>
+                            {{ form.brand_theme }}
+                            {% if form.brand_theme.errors %}
+                                <div class="error">{{ form.brand_theme.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-field-group">
+                            <label for="{{ form.customer_name.id_for_label }}">Consumer name</label>
+                            {{ form.customer_name }}
+                            {% if form.customer_name.errors %}
+                                <div class="error">{{ form.customer_name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-field-group">
+                            <label for="{{ form.billing_name.id_for_label }}">Billing name (company or person)</label>
+                            {{ form.billing_name }}
+                            {% if form.billing_name.errors %}
+                                <div class="error">{{ form.billing_name.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-field-group">
+                            <label for="{{ form.mobile.id_for_label }}">Mobile</label>
+                            {{ form.mobile }}
+                        </div>
+                    </div>
+
+                    <div class="section-subtitle" style="margin-top:4px;">Contact & billing</div>
+                    <div class="form-grid-3">
+                        <div class="form-field-group">
+                            <label for="{{ form.email.id_for_label }}">Email ID</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <div class="error">{{ form.email.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-field-group">
+                            <label for="{{ form.billing_email.id_for_label }}">Billing email ID</label>
+                            {{ form.billing_email }}
+                            <div class="form-inline-note">
+                                {{ form.billing_same_as_email }} Same as consumer email
+                            </div>
+                            {% if form.billing_email.errors %}
+                                <div class="error">{{ form.billing_email.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div></div>
+                    </div>
+
+                    <div class="section-subtitle" style="margin-top:4px;">Identity & property</div>
+                    <div class="form-grid-2">
+                        <div class="form-field-group">
+                            <label for="{{ form.consumer_identity_number.id_for_label }}">Driving licence / consumer identity</label>
+                            {{ form.consumer_identity_number }}
+                            {% if form.consumer_identity_number.errors %}
+                                <div class="error">{{ form.consumer_identity_number.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-field-group">
+                            <label for="{{ form.property_relation.id_for_label }}">Property relation</label>
+                            {{ form.property_relation }}
+                            {% if form.property_relation.errors %}
+                                <div class="error">{{ form.property_relation.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="section-subtitle" style="margin-top:4px;">Addresses</div>
+                    <div class="form-grid-2">
+                        <div class="form-field-group">
+                            <label for="{{ form.delivery_address_text.id_for_label }}">Delivery address</label>
+                            {{ form.delivery_address_text }}
+                            {% if form.delivery_address_text.errors %}
+                                <div class="error">{{ form.delivery_address_text.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="form-field-group">
+                            <label for="{{ form.billing_address_text.id_for_label }}">Billing address</label>
+                            {{ form.billing_address_text }}
+                            <div class="form-inline-note">
+                                {{ form.billing_address_same_as_delivery }} Same as delivery address
+                            </div>
+                            {% if form.billing_address_text.errors %}
+                                <div class="error">{{ form.billing_address_text.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-field-group">
+                            <label for="{{ form.address_finding_link.id_for_label }}">Address finding link (Google Maps etc.)</label>
+                            {{ form.address_finding_link }}
+                        </div>
+                    </div>
+
+                    <div class="section-subtitle" style="margin-top:4px;">Other info</div>
+                    <div class="form-grid-3">
+                        <div class="form-field-group">
+                            <label for="{{ form.notes.id_for_label }}">Notes</label>
+                            {{ form.notes }}
+                        </div>
+                        <div class="form-field-group">
+                            <label>Dog on premises</label>
+                            {{ form.dog_premises_flag }}
+                            <label for="{{ form.dog_premises_notes.id_for_label }}">Dog notes</label>
+                            {{ form.dog_premises_notes }}
+                        </div>
+                        <div class="form-field-group">
+                            <label>Annual charges</label>
+                            <div class="form-inline-note">
+                                {{ form.annual_charges_enabled }} Enable
+                            </div>
+                            <label for="{{ form.annual_charge_amount.id_for_label }}">Amount</label>
+                            {{ form.annual_charge_amount }}
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-field-group">
+                            <label for="{{ form.is_active.id_for_label }}">Active</label>
+                            {{ form.is_active }}
+                        </div>
+                        <div class="form-field-group" style="margin-top:10px;">
+                            <div class="form-inline-note">
+                                {{ form.pdpa_consent }} I confirm the customer has accepted the PDPA declaration.
+                            </div>
+                            {% if form.pdpa_consent.errors %}
+                                <div class="error">{{ form.pdpa_consent.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:16px;">
+                    <button type="submit" class="login-button" style="width:auto;padding-inline:18px;">Create customer</button>
+                    <a href="{% url 'admin_customers_list' %}" style="margin-left:12px;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Price Lists - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    {% include "adminportal/_datatable_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Price lists</div>
+                <div class="section-subtitle">
+                    Base pricing for products; account-specific overrides are managed per customer.
+                </div>
+                <div>
+                    <a href="{% url 'admin_pricelist_create' %}" class="btn btn-primary btn-sm">
+                        + Add price list
+                    </a>
+                </div>
+            </div>
+
+            {% if rows %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover table-sm js-datatable" style="font-size:13px;">
+                        <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Currency</th>
+                            <th>Valid from</th>
+                            <th>Valid to</th>
+                            <th>Default</th>
+                            <th style="width:130px;">Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for pl in rows %}
+                            <tr>
+                                <td>{{ pl.name }}</td>
+                                <td>{{ pl.currency }}</td>
+                                <td>{{ pl.valid_from|default:"—" }}</td>
+                                <td>{{ pl.valid_to|default:"—" }}</td>
+                                <td>
+                                    {% if pl.is_default %}Yes{% else %}No{% endif %}
+                                </td>
+                                <td>
+                                    <a href="{% url 'admin_pricelist_edit' pl.id %}">Edit</a> |
+                                    <a href="{% url 'admin_pricelist_items' pl.id %}">Items</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div style="padding:12px;text-align:center;color:#6b7280;">
+                    No price lists defined.
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+{% include "adminportal/_bootstrap_scripts.html" %}
+{% include "adminportal/_datatable_scripts.html" %}
+</body>
+</html>
+
+

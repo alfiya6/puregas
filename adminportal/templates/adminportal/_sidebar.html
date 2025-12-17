@@ -1,0 +1,31 @@
+{% load static %}
+<aside class="sidebar">
+    <div class="sidebar-header">
+        MACEDON GAS<br>
+        <span style="font-size:11px;color:#9ca3af;">Admin Console</span>
+    </div>
+
+    <div class="nav-section-title">Overview</div>
+    <a href="{% url 'admin_dashboard' %}" class="nav-link {% if active_nav == 'dashboard' %}active{% endif %}">Dashboard</a>
+
+    <div class="nav-section-title">Operations</div>
+    <a href="{% url 'admin_orders_list' %}" class="nav-link {% if active_nav == 'orders' %}active{% endif %}">Orders</a>
+    <a href="{% url 'admin_delivery_schedules' %}" class="nav-link {% if active_nav == 'delivery_schedules' %}active{% endif %}">Delivery Schedules</a>
+    <a href="{% url 'admin_customers_list' %}" class="nav-link {% if active_nav == 'customers' %}active{% endif %}">Customers</a>
+    <a href="{% url 'admin_products_list' %}" class="nav-link {% if active_nav == 'products_pricing' %}active{% endif %}">Products &amp; Pricing</a>
+    <a href="{% url 'admin_invoices_list' %}" class="nav-link {% if active_nav == 'invoices_payments' %}active{% endif %}">Invoices &amp; Payments</a>
+    <a href="{% url 'admin_approvals_list' %}" class="nav-link {% if active_nav == 'approvals' %}active{% endif %}">Approvals</a>
+
+    <div class="nav-section-title">System</div>
+    <a href="{% url 'admin_users_list' %}" class="nav-link {% if active_nav == 'users_roles' %}active{% endif %}">Users &amp; Roles</a>
+    <a href="{% url 'admin_integrations_list' %}" class="nav-link {% if active_nav == 'integrations' %}active{% endif %}">Integrations</a>
+    <a href="{% url 'admin_reports' %}" class="nav-link {% if active_nav == 'reports' %}active{% endif %}">Reports</a>
+    <a href="{% url 'admin_audit_logs' %}" class="nav-link {% if active_nav == 'audit_logs' %}active{% endif %}">Audit Logs</a>
+    <a href="{% url 'admin_settings' %}" class="nav-link {% if active_nav == 'settings' %}active{% endif %}">Settings</a>
+
+    <div class="sidebar-footer">
+        &copy; {{ now|default:2025 }} Puregas / Macedon
+    </div>
+</aside>
+
+

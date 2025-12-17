@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Account Pricing - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Add override</div>
+                <div class="section-subtitle">
+                    Set account-specific price for a product. This will be used before global price lists.
+                </div>
+            </div>
+            <form method="post" style="font-size:13px;">
+                {% csrf_token %}
+                {{ form.account.as_hidden }}
+                <div style="display:flex;flex-wrap:wrap;gap:16px;">
+                    <div style="min-width:260px;">
+                        <label for="{{ form.product.id_for_label }}">Product</label>
+                        {{ form.product }}
+                    </div>
+                    <div style="min-width:160px;">
+                        <label for="{{ form.unit_price.id_for_label }}">Unit price</label>
+                        {{ form.unit_price }}
+                    </div>
+                </div>
+                <div style="margin-top:16px;">
+                    <button type="submit" class="login-button" style="width:auto;padding-inline:18px;">Save</button>
+                    <a href="{% url 'admin_customer_detail' account.id %}" style="margin-left:12px;">Back to customer</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Existing overrides</div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                    <thead>
+                    <tr style="background:#f9fafb;text-align:left;">
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Product</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Unit price</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for o in overrides %}
+                        <tr>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ o.product.name }}</td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ o.unit_price }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="2" style="padding:12px;text-align:center;color:#6b7280;">
+                                No account-specific prices defined.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

@@ -1,0 +1,9 @@
+<header class="topbar">
+    <div class="topbar-title">{{ topbar_title }}</div>
+    <div class="topbar-user">
+        {{ request.user.email }}
+        <a href="{% url 'admin_logout' %}">Logout</a>
+    </div>
+</header>
+
+

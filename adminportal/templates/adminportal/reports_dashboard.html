@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Filters</div>
+            </div>
+            <form method="get" style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;">
+                <div>
+                    <label for="id_date_from">Date from</label>
+                    <input id="id_date_from" type="date" name="date_from" value="{{ date_from }}">
+                </div>
+                <div>
+                    <label for="id_date_to">Date to</label>
+                    <input id="id_date_to" type="date" name="date_to" value="{{ date_to }}">
+                </div>
+                <div style="align-self:flex-end;">
+                    <button type="submit" class="login-button" style="width:auto;padding-inline:16px;">Apply</button>
+                    <a href="{% url 'admin_reports' %}" style="margin-left:8px;font-size:13px;">Clear</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="cards-row">
+            <div class="card">
+                <div class="card-label">Total orders</div>
+                <div class="card-value">{{ orders_count }}</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Total customers</div>
+                <div class="card-value">{{ customers_count }}</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Total revenue</div>
+                <div class="card-value">
+                    {{ revenue_summary.total_revenue|default:"0.00" }}
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-label">Outstanding balance</div>
+                <div class="card-value">
+                    {{ outstanding_summary.outstanding|default:"0.00" }}
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Address Approval - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Address details</div>
+                <div class="section-subtitle">
+                    {{ address.account.display_name }} &mdash; {{ address.address_label|default:"New address" }}
+                </div>
+            </div>
+            <p style="font-size:13px;margin:0;">
+                <strong>Address:</strong>
+                {{ address.address_line1 }}
+                {% if address.address_line2 %}, {{ address.address_line2 }}{% endif %}
+                {% if address.city %}, {{ address.city }}{% endif %}
+                {% if address.postcode %}, {{ address.postcode }}{% endif %}<br>
+                <strong>Type:</strong> {{ address.site_type }}<br>
+                <strong>Status:</strong> {{ address.status }}<br>
+                <strong>Created at:</strong> {{ address.created_at }}<br>
+                {% if address.created_by_user %}
+                    <strong>Created by:</strong> {{ address.created_by_user.email }}<br>
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Approval decision</div>
+            </div>
+            <form method="post" style="font-size:13px;">
+                {% csrf_token %}
+                <div style="margin-bottom:12px;">
+                    {{ form.action }}
+                </div>
+                <div>
+                    <label for="{{ form.remarks.id_for_label }}">Remarks</label>
+                    {{ form.remarks }}
+                </div>
+                <div style="margin-top:16px;">
+                    <button type="submit" class="login-button" style="width:auto;padding-inline:18px;">Submit</button>
+                    <a href="{% url 'admin_approvals_list' %}" style="margin-left:12px;">Back to list</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

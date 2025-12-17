@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Order - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <!-- Bootstrap breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'admin_orders_list' %}">Orders</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    Create D2C LPG Order
+                </li>
+            </ol>
+        </nav>
+
+        <div class="section">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h5 class="mb-1">Customer &amp; Delivery</h5>
+                    <p class="mb-0 text-muted" style="font-size:13px;">
+                        Select a D2C customer, approved address, and required delivery date.
+                    </p>
+                </div>
+            </div>
+            <form method="post" class="row g-3 js-validate-form" style="font-size:13px;" novalidate>
+                {% csrf_token %}
+
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label for="{{ form.account.id_for_label }}" class="form-label">Customer account</label>
+                        {{ form.account }}
+                        {% if form.account.errors %}
+                            <div class="error">{{ form.account.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label for="{{ form.delivery_address.id_for_label }}" class="form-label">Delivery address</label>
+                        {{ form.delivery_address }}
+                        {% if form.delivery_address.errors %}
+                            <div class="error">{{ form.delivery_address.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label for="{{ form.delivery_site.id_for_label }}" class="form-label">Delivery site (optional)</label>
+                        {{ form.delivery_site }}
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label for="{{ form.required_delivery_date.id_for_label }}" class="form-label">Required delivery date</label>
+                        {{ form.required_delivery_date }}
+                        {% if form.required_delivery_date.errors %}
+                            <div class="error">{{ form.required_delivery_date.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col-12 mt-2">
+                    <h6 class="mb-1">Product &amp; Quantity</h6>
+                    <p class="mb-2 text-muted" style="font-size:13px;">
+                        For now this form supports a single line item; we will extend to multiple rows later.
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label for="{{ form.product.id_for_label }}" class="form-label">Product</label>
+                        {{ form.product }}
+                        {% if form.product.errors %}
+                            <div class="error">{{ form.product.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label for="{{ form.quantity.id_for_label }}" class="form-label">Quantity</label>
+                        {{ form.quantity }}
+                        {% if form.quantity.errors %}
+                            <div class="error">{{ form.quantity.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="mb-3">
+                        <label for="{{ form.unit_price.id_for_label }}" class="form-label">Unit price</label>
+                        {{ form.unit_price }}
+                        {% if form.unit_price.errors %}
+                            <div class="error">{{ form.unit_price.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="mb-3">
+                        <label for="{{ form.special_instructions.id_for_label }}" class="form-label">Special instructions</label>
+                        {{ form.special_instructions }}
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary me-2">
+                        Create order
+                    </button>
+                    <a href="{% url 'admin_orders_list' %}" class="btn btn-outline-danger">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

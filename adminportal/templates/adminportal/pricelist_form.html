@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if pricelist %}Edit{% else %}Create{% endif %} Price List - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Price list details</div>
+            </div>
+            <form method="post" style="font-size:13px;">
+                {% csrf_token %}
+                <div style="display:flex;flex-wrap:wrap;gap:16px;">
+                    <div style="min-width:260px;">
+                        <label for="{{ form.name.id_for_label }}">Name</label>
+                        {{ form.name }}
+                    </div>
+                    <div style="min-width:140px;">
+                        <label for="{{ form.currency.id_for_label }}">Currency</label>
+                        {{ form.currency }}
+                    </div>
+                    <div style="min-width:180px;">
+                        <label for="{{ form.valid_from.id_for_label }}">Valid from</label>
+                        {{ form.valid_from }}
+                    </div>
+                    <div style="min-width:180px;">
+                        <label for="{{ form.valid_to.id_for_label }}">Valid to</label>
+                        {{ form.valid_to }}
+                    </div>
+                    <div style="min-width:160px;">
+                        <label for="{{ form.is_default.id_for_label }}">Default</label>
+                        {{ form.is_default }}
+                    </div>
+                </div>
+
+                <div style="margin-top:16px;">
+                    <button type="submit" class="login-button" style="width:auto;padding-inline:18px;">Save</button>
+                    <a href="{% url 'admin_pricelists_list' %}" style="margin-left:12px;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice {{ invoice.invoice_number }} - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Invoice details</div>
+                <div class="section-subtitle">
+                    {{ invoice.account.display_name }} &mdash; {{ invoice.invoice_number }}
+                </div>
+            </div>
+            <p style="font-size:13px;margin:0;">
+                <strong>Invoice date:</strong> {{ invoice.invoice_date }}<br>
+                <strong>Due date:</strong> {{ invoice.due_date|default:"—" }}<br>
+                <strong>Status:</strong> {{ invoice.status }}<br>
+                <strong>Total:</strong> {{ invoice.total_amount }} {{ invoice.currency }}<br>
+                <strong>Balance due:</strong> {{ invoice.balance_due }} {{ invoice.currency }}<br>
+                {% if invoice.pdf_storage_path %}
+                    <br>
+                    <a href="{{ invoice.pdf_storage_path }}" target="_blank">Download PDF</a>
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Payments</div>
+                <div class="section-subtitle">
+                    Total paid: {{ total_paid }} {{ invoice.currency }}
+                </div>
+                <div>
+                    <a href="{% url 'admin_payment_create' %}?invoice={{ invoice.id }}" class="login-button" style="width:auto;padding-inline:14px;font-size:12px;">
+                        + Record payment
+                    </a>
+                </div>
+            </div>
+            <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:13px;">
+                    <thead>
+                    <tr style="background:#f9fafb;text-align:left;">
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Date</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Reference</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Amount</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Method</th>
+                        <th style="padding:8px;border-bottom:1px solid #e5e7eb;">Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for p in payments %}
+                        <tr>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ p.payment_date }}</td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ p.payment_ref }}</td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ p.amount }} {{ p.currency }}</td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ p.method|default:"—" }}</td>
+                            <td style="padding:8px;border-bottom:1px solid #e5e7eb;">{{ p.status }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" style="padding:12px;text-align:center;color:#6b7280;">
+                                No payments recorded for this invoice.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+

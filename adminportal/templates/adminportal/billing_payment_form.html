@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Record Payment - Admin Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include "adminportal/_bootstrap_head.html" %}
+    <link rel="stylesheet" href="{% static 'adminportal/global.css' %}">
+</head>
+<body class="admin-body">
+{% include "adminportal/_sidebar.html" %}
+
+<div class="main">
+    {% include "adminportal/_topbar.html" %}
+
+    <main class="content">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">Payment details</div>
+                {% if invoice %}
+                    <div class="section-subtitle">
+                        Invoice {{ invoice.invoice_number }} &mdash; Balance {{ invoice.balance_due }} {{ invoice.currency }}
+                    </div>
+                {% endif %}
+            </div>
+            <form method="post" style="font-size:13px;">
+                {% csrf_token %}
+                <div style="display:flex;flex-wrap:wrap;gap:16px;">
+                    <div style="min-width:200px;">
+                        <label for="{{ form.invoice.id_for_label }}">Invoice</label>
+                        {{ form.invoice }}
+                    </div>
+                    <div style="min-width:160px;">
+                        <label for="{{ form.amount.id_for_label }}">Amount</label>
+                        {{ form.amount }}
+                    </div>
+                    <div style="min-width:120px;">
+                        <label for="{{ form.currency.id_for_label }}">Currency</label>
+                        {{ form.currency }}
+                    </div>
+                    <div style="min-width:220px;">
+                        <label for="{{ form.payment_date.id_for_label }}">Payment date</label>
+                        {{ form.payment_date }}
+                    </div>
+                    <div style="min-width:180px;">
+                        <label for="{{ form.method.id_for_label }}">Payment method</label>
+                        {{ form.method }}
+                    </div>
+                    <div style="min-width:160px;">
+                        <label for="{{ form.status.id_for_label }}">Status</label>
+                        {{ form.status }}
+                    </div>
+                </div>
+                <div style="margin-top:16px;">
+                    <button type="submit" class="login-button" style="width:auto;padding-inline:18px;">Save payment</button>
+                    {% if invoice %}
+                        <a href="{% url 'admin_invoice_detail' invoice.id %}" style="margin-left:12px;">Cancel</a>
+                    {% else %}
+                        <a href="{% url 'admin_invoices_list' %}" style="margin-left:12px;">Cancel</a>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>
+
+
